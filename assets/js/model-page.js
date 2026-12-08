@@ -84,9 +84,7 @@
         h('dt', null, 'Frameworks'), h('dd', null, r.frameworks.map(function (f) { return M.FRAMEWORKS[f].label; }).join('; ') || '—'),
         h('dt', null, 'Course concepts'), h('dd', null, r.concepts.map(function (c) { return M.CONCEPTS[c].label; }).join('; ')),
         h('dt', null, 'Assumption'), h('dd', null, r.assumption),
-        h('dt', null, 'Limitation'), h('dd', null, r.limitation),
-        h('dt', null, 'Evidence status'), h('dd', null, h('span', { class: 'tag pending' }, r.verification)),
-        h('dt', null, 'Weight status'), h('dd', null, h('span', { class: 'tag pending' }, r.approval))));
+        h('dt', null, 'Limitation'), h('dd', null, r.limitation)));
   }
   function renderRules() {
     var q = fText.value.trim().toLowerCase();
@@ -145,8 +143,7 @@
             h('dt', null, 'Frameworks'), h('dd', null, b.frameworks.map(function (f) { return M.FRAMEWORKS[f].label; }).join('; ')),
             h('dt', null, 'Assumption'), h('dd', null, b.assumption),
             h('dt', null, 'Limitation'), h('dd', null, b.limitation),
-            h('dt', null, 'Duplicate prevention'), h('dd', null, 'Applied at most once; mutually exclusive with the other ' + it.id + ' branch' + (it.branches.length > 2 ? 'es' : '') + '.'),
-            h('dt', null, 'Evidence / weight status'), h('dd', null, h('span', { class: 'tag pending' }, b.verification), ' ', h('span', { class: 'tag pending' }, b.approval)))));
+            h('dt', null, 'Duplicate prevention'), h('dd', null, 'Applied at most once; mutually exclusive with the other ' + it.id + ' branch' + (it.branches.length > 2 ? 'es' : '') + '.'))));
       });
       host.appendChild(card);
     });

@@ -58,7 +58,7 @@ Edit the `CONFIG` block at the top of `assets/js/main.js`:
 
 ```js
 groupName: 'Your group name',
-members: [{ name: 'Full Name', proposedRole: '…', actualContributions: '…' }, …],
+members: [{ name: 'Full Name', contribution: '…' }, …],
 youtubeId: 'XXXXXXXXXXX',   // the ID only, from https://youtu.be/XXXXXXXXXXX
 repositoryUrl: 'https://github.com/jadiana-upou/creditlens'
 ```

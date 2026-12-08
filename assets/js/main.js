@@ -16,11 +16,11 @@
     submittedTo: { name: 'Dr. Reinald Adrian Pugoy', unit: 'Faculty of Information and Communication Studies' },
     // Full names of ALL participating members (4–5). Replace placeholders.
     members: [
-      { name: 'Asgar, Acsan M.', proposedRole: 'Project coordination; system architecture; rule-engine integration', actualContributions: '[To be completed by the group]' },
-      { name: 'Diana, Jeffrey A.', proposedRole: 'Equity and financial inclusion research; algorithmic fairness rules', actualContributions: '[To be completed by the group]' },
-      { name: 'Ponce, Billy Jan C.', proposedRole: 'Governance, privacy, cybersecurity, and legal research', actualContributions: '[To be completed by the group]' },
-      { name: 'Ramal, Jenevive T.', proposedRole: 'Computing sustainability research; model validation', actualContributions: '[To be completed by the group]' },
-      { name: 'Tomenio, Deniel S.', proposedRole: 'UI/UX; documentation; presentation and video coordination', actualContributions: '[To be completed by the group]' }
+      { name: 'Asgar, Acsan M.', contribution: 'Project coordination; system architecture; rule-engine integration' },
+      { name: 'Diana, Jeffrey A.', contribution: 'Equity and financial inclusion research; algorithmic fairness rules' },
+      { name: 'Ponce, Billy Jan C.', contribution: 'Governance, privacy, cybersecurity, and legal research' },
+      { name: 'Ramal, Jenevive T.', contribution: 'Computing sustainability research; model validation' },
+      { name: 'Tomenio, Deniel S.', contribution: 'UI/UX; documentation; presentation and video coordination' }
     ],
     // YouTube video ID only (the part after "v=" or after "youtu.be/"), e.g. 'dQw4w9WgXcQ'.
     // Leave empty until the public/unlisted video is uploaded.

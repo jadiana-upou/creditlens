@@ -14,6 +14,7 @@
 .sens-help { margin-left: .2rem; }
 .toast { min-height: 1.2rem; font-size: .85rem; color: var(--pos); margin-top: .3rem; font-weight: 600; }
 
+.page-simulator .wrap { max-width: 1840px; }
 .sim-layout { display: grid; gap: 1.25rem; grid-template-columns: 1fr; padding-top: 1.25rem; }
 @media (min-width: 1100px) { .sim-layout { grid-template-columns: 360px minmax(0, 1fr); align-items: start; } }
 
@@ -112,7 +113,7 @@
 
 /* ---------- Tabs ---------- */
 .analysis { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
-.tabs { display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); gap: .1rem; padding: 0 .4rem; scrollbar-width: thin; }
+.tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border); gap: .1rem; padding: 0 .4rem; scrollbar-width: thin; }
 .tabs [role="tab"] { background: transparent; border: 0; border-bottom: 3px solid transparent; padding: .8rem .85rem; font: 600 .9rem var(--font-sans); color: var(--text-muted); cursor: pointer; white-space: nowrap; min-height: 44px; }
 .tabs [role="tab"]:hover { color: var(--text); }
 .tabs [role="tab"][aria-selected="true"] { color: var(--heading); border-bottom-color: var(--maroon); }

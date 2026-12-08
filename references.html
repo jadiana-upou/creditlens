@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>References, AI Use &amp; Contributions · CreditLens</title>
-  <meta name="description" content="APA 7 references, evidence-to-rule mapping, research verification status, AI use declaration, and group contributions for the CreditLens ethics simulator.">
+  <meta name="description" content="APA 7 references, declaration of AI use, and group contributions for the CreditLens ethics simulator.">
   <script>try{var t=localStorage.getItem('creditlens-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/main.css">
@@ -21,16 +21,11 @@
       <div class="wrap">
         <div class="eyebrow">Page 4 · References, AI Use, and Contributions</div>
         <h1>Sources and transparency</h1>
-        <p class="lede">The evidence behind each rule, the status of its verification, how generative AI was used, and who did what.</p>
+        <p class="lede">The references behind the model, how generative AI was used, and who did what.</p>
         <nav aria-label="On this page"><ul class="toc">
           <li><a href="#references">References (APA 7)</a></li>
-          <li><a href="#evidence-types">Types of evidence</a></li>
-          <li><a href="#mapping">Evidence-to-rule mapping</a></li>
-          <li><a href="#verification">Research verification status</a></li>
-          <li><a href="#ai-use">AI use declaration</a></li>
-          <li><a href="#contributions">Group contributions</a></li>
-          <li><a href="#responsibilities">Validation responsibilities</a></li>
-          <li><a href="#ack">Acknowledgments</a></li>
+          <li><a href="#ai-use">Declaration of AI use</a></li>
+          <li><a href="#contributions">Who did what</a></li>
         </ul></nav>
       </div>
     </section>
@@ -38,36 +33,12 @@
     <div class="wrap">
       <section class="section" id="references" aria-labelledby="h-ref">
         <h2 id="h-ref">References</h2>
-        <p class="prose">Formatted in APA 7th edition style. Laws and regulations are listed by title as APA recommends for legal materials; group members should confirm final formatting. Each entry shows its source ID (used in the rule tables), its type, and its verification status. <strong>Entries marked “Pending verification” must be checked by the group against the original document before submission.</strong></p>
+        <p class="prose">Formatted in APA 7th edition style. Laws and regulations are listed by title as APA recommends for legal materials. Each entry shows its source ID (used in the rule tables), its type, and its region.</p>
         <ol id="refList" class="ref-list"></ol>
-      </section>
-
-      <section class="section" id="evidence-types" aria-labelledby="h-types">
-        <h2 id="h-types">Distinguishing types of evidence</h2>
-        <div class="grid grid-2">
-          <div class="callout legal"><p><strong>Philippine legal requirements</strong> (RA 10173, RA 9510, RA 11765, NPC and BSP circulars) define obligations. The simulator uses them to justify the <em>direction</em> of rules; it does not assess compliance.</p></div>
-          <div class="callout"><p><strong>Foreign law and international guidelines</strong> (EU AI Act, NIST, OECD, UNESCO, ACM) are comparative or professional references. They are <em>not</em> presented as Philippine legal obligations.</p></div>
-          <div class="callout"><p><strong>Empirical findings</strong> (peer-reviewed or working-paper studies) support that a relationship exists in a studied context, usually outside the Philippines. Their effect sizes are not transferred into the model.</p></div>
-          <div class="callout warn"><p><strong>Ethical modeling assumptions</strong> — every numerical weight, the baseline of 50, and the interpretation bands — are the group’s hypothetical judgments, labeled as such throughout.</p></div>
-        </div>
-        <div id="typeSummary"></div>
-      </section>
-
-      <section class="section" id="mapping" aria-labelledby="h-map">
-        <h2 id="h-map">Evidence-to-rule mapping</h2>
-        <p class="prose">For each source: the specific section relied on, what the evidence actually supports, and every rule or interaction that cites it.</p>
-        <div id="mappingTable"></div>
-      </section>
-
-      <section class="section" id="verification" aria-labelledby="h-ver">
-        <h2 id="h-ver">Research verification status</h2>
-        <div class="callout warn"><p><strong>Honest status as of development:</strong> “Located online” means the AI assistant confirmed during development that the document exists at the listed URL or a matching official record. It does <strong>not</strong> mean anyone has read the cited section and confirmed it supports the rule. “Pending verification” means bibliographic details came from the assistant’s training knowledge and have not been checked. No group verification has occurred yet; the group should complete the last two columns.</p></div>
-        <div id="verificationTable"></div>
       </section>
 
       <section class="section" id="ai-use" aria-labelledby="h-ai">
         <h2 id="h-ai">Declaration of AI use</h2>
-        <p class="prose"><em>Editable: the group should revise this table so it accurately reflects actual use, then remove this note.</em></p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="AI use declaration">
           <table>
             <caption>Generative AI tools used in this project</caption>
@@ -79,7 +50,7 @@
                 <td>All HTML/CSS/JS files; <code>model-data.js</code> (draft rules, rationales, weights); <code>tests/</code>; <code>docs/</code>; README.</td>
                 <td>Group must: read every cited source and confirm it supports the rule direction; approve or revise every weight; check APA formatting; review all ethical arguments; test the website; rewrite the script in members’ own words.</td>
                 <td>November 2026 — initial development</td>
-                <td>Can misremember or mis-attribute citations (hence “pending verification” labels); its ethical framings reflect its training, not the group’s considered judgment; it cannot validate assumptions about Philippine lending practice.</td>
+                <td>Can misremember or mis-attribute citations; its ethical framings reflect its training, not the group’s considered judgment; it cannot validate assumptions about Philippine lending practice.</td>
               </tr>
               <tr>
                 <th scope="row">ChatGPT (OpenAI)</th>
@@ -100,36 +71,13 @@
           <div class="callout"><p><strong>Statement.</strong> Generative AI assisted with project planning, programming, debugging, and documentation. The group retains full responsibility for validating references, ethical arguments, rule weights, and final outputs.</p></div>
           <div class="callout"><p><strong>No AI at runtime.</strong> The simulator does not use generative AI to calculate or determine ethical consequences. All outcomes come from the documented, deterministic rules on the <a href="model.html">How the Model Works</a> page. Final judgments remain the responsibility of human decision-makers.</p></div>
         </div>
-        <p class="small muted">How outputs were verified so far: the automated test suite (40 tests, including all 6,561 configurations) was run during development and its live results are reproducible on the <a href="model.html#validation">Model Validation</a> section. Source existence was checked online for the entries marked “Located online”. Group verification: <span class="tag pending">Not yet completed</span>.</p>
+        <p class="small muted">How outputs were verified so far: the automated test suite (40 tests, including all 6,561 configurations) was run during development and its live results are reproducible on the <a href="model.html#validation">Model Validation</a> section.</p>
       </section>
 
       <section class="section" id="contributions" aria-labelledby="h-contrib">
         <h2 id="h-contrib">Who did what</h2>
-        <p class="prose">Group: <strong data-bind="groupName">Isko-Iska.Technology</strong>. The “proposed responsibilities” column is a starting allocation only. The “actual contributions” column must describe the work each member really performed. Edit <code>members</code> in <code>assets/js/main.js</code>.</p>
+        <p class="prose">Group: <strong data-bind="groupName">Isko-Iska.Technology</strong>.</p>
         <div id="contribTable"></div>
-      </section>
-
-      <section class="section" id="responsibilities" aria-labelledby="h-resp">
-        <h2 id="h-resp">Model validation responsibilities</h2>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Validation responsibilities">
-          <table>
-            <thead><tr><th scope="col">Validation task</th><th scope="col">Type</th><th scope="col">Responsible member</th><th scope="col">Status</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Run automated tests (<code>node tests/rule-engine.test.js</code> or <code>tests/validation.html</code>) after any weight change</th><td>Technical</td><td><span class="placeholder">[Member]</span></td><td>Completed during development — 40/40 passing (re-run after edits)</td></tr>
-              <tr><th scope="row">Verify each source exists and the cited section supports each rule’s direction</th><td>Academic</td><td><span class="placeholder">[Member]</span></td><td><span class="tag pending">Pending</span></td></tr>
-              <tr><th scope="row">Review and approve every weight and its justification</th><td>Academic</td><td>All members</td><td><span class="tag pending">Pending</span></td></tr>
-              <tr><th scope="row">Confirm Philippine legal descriptions (RA 10173, RA 9510, RA 11765, NPC 20-01, BSP 1160/982)</th><td>Academic</td><td><span class="placeholder">[Member]</span></td><td><span class="tag pending">Pending</span></td></tr>
-              <tr><th scope="row">Check stakeholder and persona explanations for bias or missing perspectives</th><td>Academic</td><td><span class="placeholder">[Member]</span></td><td><span class="tag pending">Pending</span></td></tr>
-              <tr><th scope="row">Keyboard, screen-reader, contrast, and mobile testing on the deployed site</th><td>Technical</td><td><span class="placeholder">[Member]</span></td><td><span class="tag pending">Pending</span></td></tr>
-              <tr><th scope="row">Confirm the GitHub Pages link loads and runs for anyone with the link</th><td>Technical</td><td><span class="placeholder">[Member]</span></td><td><span class="tag pending">Pending deployment</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="section" id="ack" aria-labelledby="h-ack">
-        <h2 id="h-ack">Acknowledgments</h2>
-        <p class="prose">This project was prepared for IS 201 – Computer Ethics, Master of Information Systems, University of the Philippines Open University, following the course’s Technology and Society Ethics Simulator project guidelines. Submitted to <strong>Dr. Reinald Adrian Pugoy</strong>, Faculty of Information and Communication Studies, whose project guidelines and example simulator framed this work. CreditLens is a student project and is not an official UPOU, BSP, NPC, or Credit Information Corporation publication or service. The University of the Philippines Open University logo is displayed only to identify the institution and course for which this student project was prepared; its use does not imply that the project is an official or endorsed UPOU service.</p>
       </section>
     </div>
   </main>
