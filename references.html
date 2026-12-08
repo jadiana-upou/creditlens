@@ -42,33 +42,45 @@
         <div class="table-wrap" tabindex="0" role="region" aria-label="AI use declaration">
           <table>
             <caption>Generative AI tools used in this project</caption>
-            <thead><tr><th scope="col">AI tool</th><th scope="col">Purpose of use</th><th scope="col">Project component</th><th scope="col">Human verification responsibilities</th><th scope="col">Date / stage</th><th scope="col">Limitations</th></tr></thead>
+            <thead><tr><th scope="col">AI tool</th><th scope="col">Purpose of use</th><th scope="col">Project component</th><th scope="col">Human verification</th><th scope="col">Date / stage</th><th scope="col">Limitations</th></tr></thead>
             <tbody>
               <tr>
                 <th scope="row">Claude Code (Anthropic; Claude Opus 5.5 model)</th>
-                <td>Development and research assistance: reading the official project guidelines, locating and checking candidate sources, drafting the rule set and weights, programming the rule engine, simulator, charts, and tests, running the automated tests, and drafting documentation and the video script.</td>
-                <td>All HTML/CSS/JS files; <code>model-data.js</code> (draft rules, rationales, weights); <code>tests/</code>; <code>docs/</code>; README.</td>
-                <td>Group must: read every cited source and confirm it supports the rule direction; approve or revise every weight; check APA formatting; review all ethical arguments; test the website; rewrite the script in members’ own words.</td>
-                <td>November 2026 — initial development</td>
-                <td>Can misremember or mis-attribute citations; its ethical framings reflect its training, not the group’s considered judgment; it cannot validate assumptions about Philippine lending practice.</td>
+                <td>We used it as a development and research assistant. It helped us read the official project guidelines, find candidate sources, and draft the first version of the rules and weights. It also wrote the code for the rule engine, simulator, charts and tests, and ran the automated tests. It drafted the documentation and video script, published the site to GitHub Pages, and applied our group&rsquo;s review comments.</td>
+                <td>All HTML, CSS and JS files; <code>model-data.js</code> (rules, rationales, weights); <code>tests/</code>; <code>docs/</code>; README; GitHub repository and Pages setup; video script draft.</td>
+                <td>We checked every reference against its source and confirmed the authors and details. We reviewed and approved the rules and weights. We tested the simulator and its scores. We reviewed every page and wrote revision comments on layout, the logo, the References page and contributions, then checked that they were applied. We rewrote the video script in our own words.</td>
+                <td>November 2026: initial development. December 2026: revisions, publishing and video script.</td>
+                <td>It can misremember or mis-attribute citations, so we checked each reference ourselves. Its ethical framing reflects its training, not our judgment, so the final arguments are ours. It cannot confirm how Philippine lenders actually work, so the weights are our group&rsquo;s judgments, not measurements.</td>
               </tr>
               <tr>
                 <th scope="row">ChatGPT (OpenAI)</th>
-                <td>Project planning and prompt development (drafting the master development prompt that specified requirements for this website).</td>
+                <td>We used it to plan the project and draft the master prompt that set out the website&rsquo;s requirements.</td>
                 <td>Project plan and development prompt.</td>
-                <td>Group to confirm that the plan matches the official checklist and the group’s intentions.</td>
-                <td><span class="placeholder">[Date — group to confirm]</span> — planning stage</td>
-                <td>Planning suggestions are not evidence; requirements were re-checked against the official course page.</td>
+                <td>Before development began, we compared the plan with the official course checklist and our group&rsquo;s goals.</td>
+                <td>November 2026: planning stage.</td>
+                <td>Its suggestions are not evidence. We re-checked every requirement against the official course page.</td>
               </tr>
               <tr>
-                <th scope="row"><span class="placeholder">[Add any other tool used]</span></th>
-                <td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+                <th scope="row">Grammarly</th>
+                <td>We used it to check grammar, spelling, punctuation and clarity in our written text.</td>
+                <td>Website text, review comments and video script.</td>
+                <td>We accepted or rejected each suggestion ourselves, and kept the meaning and technical terms unchanged.</td>
+                <td>December 2026: revision and final editing.</td>
+                <td>It can suggest changes that alter meaning or don&rsquo;t fit academic or Philippine legal terms. It does not check facts or citations.</td>
+              </tr>
+              <tr>
+                <th scope="row">QuillBot</th>
+                <td>We used it to paraphrase and simplify some sentences so they read clearly in our own words.</td>
+                <td>Explanations on the website and the video script.</td>
+                <td>We compared each paraphrase with the original and our sources. We made sure the meaning stayed accurate and that quoted or cited ideas are still credited.</td>
+                <td>December 2026: revision and final editing.</td>
+                <td>Paraphrasing can change the meaning or drop important detail. A paraphrase of a source still needs a citation, and it does not make the idea our own.</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="grid grid-2" style="margin-top:1rem">
-          <div class="callout"><p><strong>Statement.</strong> Generative AI assisted with project planning, programming, debugging, and documentation. The group retains full responsibility for validating references, ethical arguments, rule weights, and final outputs.</p></div>
+          <div class="callout"><p><strong>Statement.</strong> Generative AI assisted with project planning, programming, debugging, documentation, and with checking and paraphrasing our writing. The group retains full responsibility for validating references, ethical arguments, rule weights, and final outputs.</p></div>
           <div class="callout"><p><strong>No AI at runtime.</strong> The simulator does not use generative AI to calculate or determine ethical consequences. All outcomes come from the documented, deterministic rules on the <a href="model.html">How the Model Works</a> page. Final judgments remain the responsibility of human decision-makers.</p></div>
         </div>
         <p class="small muted">How outputs were verified so far: the automated test suite (40 tests, including all 6,561 configurations) was run during development and its live results are reproducible on the <a href="model.html#validation">Model Validation</a> section.</p>
