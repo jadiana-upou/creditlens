@@ -60,7 +60,7 @@ Edit the `CONFIG` block at the top of `assets/js/main.js`:
 groupName: 'Your group name',
 members: [{ name: 'Full Name', proposedRole: '…', actualContributions: '…' }, …],
 youtubeId: 'XXXXXXXXXXX',   // the ID only, from https://youtu.be/XXXXXXXXXXX
-repositoryUrl: 'https://github.com/<user>/is201-creditlens-ethics-simulator'
+repositoryUrl: 'https://github.com/jadiana-upou/creditlens'
 ```
 
 Then update the AI-use table in `references.html`, and replace the placeholders in this README.

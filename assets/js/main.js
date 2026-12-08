@@ -25,7 +25,7 @@
     // YouTube video ID only (the part after "v=" or after "youtu.be/"), e.g. 'dQw4w9WgXcQ'.
     // Leave empty until the public/unlisted video is uploaded.
     youtubeId: '',
-    repositoryUrl: '', // e.g. 'https://github.com/<user>/is201-creditlens-ethics-simulator'
+    repositoryUrl: 'https://github.com/jadiana-upou/creditlens',
     lastUpdated: '2026-11-25'
   };
 
