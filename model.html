@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How the Model Works · CreditLens</title>
+  <meta name="description" content="Complete, reproducible documentation of the CreditLens rule-based model: variables, indicators, rules, interactions, weights, frameworks, limitations, sensitivity, and validation.">
+  <script>try{var t=localStorage.getItem('creditlens-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/simulator.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body class="page-model">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" data-component="header"></header>
+  <noscript><div class="noscript">This page renders its tables from the model’s single source of truth (assets/js/model-data.js) and requires JavaScript.</div></noscript>
+
+  <main id="main">
+    <section class="sim-head">
+      <div class="wrap">
+        <div class="eyebrow">Page 3 · How the Model Works</div>
+        <h1>A transparent, reproducible rule-based model</h1>
+        <p class="lede">Every number in the simulator comes from the rules on this page. The tables below are generated from the same data file the simulator uses, so the documentation and the calculations cannot drift apart.</p>
+        <nav aria-label="On this page"><ul class="toc">
+          <li><a href="#conceptual">Conceptual model</a></li>
+          <li><a href="#variables">Decision variables</a></li>
+          <li><a href="#indicators">Indicators</a></li>
+          <li><a href="#scoring">Scoring method</a></li>
+          <li><a href="#weights">Weight setting</a></li>
+          <li><a href="#rule-matrix">Direct rule matrix</a></li>
+          <li><a href="#rules-detail">Rule justifications</a></li>
+          <li><a href="#interactions">Interactions</a></li>
+          <li><a href="#frameworks">Ethical frameworks</a></li>
+          <li><a href="#concepts">Course concepts</a></li>
+          <li><a href="#examples">Worked examples</a></li>
+          <li><a href="#limitations">Assumptions &amp; limitations</a></li>
+          <li><a href="#sensitivity">Sensitivity analysis</a></li>
+          <li><a href="#validation">Model validation</a></li>
+        </ul></nav>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="section" id="conceptual" aria-labelledby="h-conceptual">
+        <h2 id="h-conceptual">1. Conceptual model</h2>
+        <p class="prose">CreditLens represents an institution’s AI credit-scoring policy as eight decisions. Each decision option triggers <strong>direct rules</strong> of the form <em>IF a decision takes some value, THEN an indicator changes, BECAUSE of evidence or reasoning</em>. Six <strong>interactions</strong> add effects that only exist when two decisions are combined. The resulting indicator scores drive deterministic stakeholder, trade-off, and persona explanations.</p>
+        <div class="flow" role="img" aria-label="Flow: 8 decisions with 3 options each lead to direct rules and interaction rules, which sum with a baseline of 50 into 8 bounded indicators, which drive stakeholder impacts, trade-offs, and persona explanations.">
+          <div class="flow-box"><b>8 decisions</b><span>× 3 options = 6,561 policies</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-box"><b><span id="nDirect">—</span> direct rules</b><span>IF option THEN ±effect BECAUSE evidence</span><b style="margin-top:.4rem"><span id="nBranches">—</span> interaction branches</b><span>6 interactions, 6 unique variable pairs</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-box"><b>8 indicators</b><span>50 + Σ direct + Σ interaction, bounded 0–100</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-box"><b>Explanations</b><span>stakeholders · trade-offs · personas · frameworks</span></div>
+        </div>
+        <p class="small muted">No generative AI, randomness, or hidden logic is involved at any step. Identical decisions always produce identical results.</p>
+      </section>
+
+      <section class="section" id="variables" aria-labelledby="h-variables">
+        <h2 id="h-variables">2. Decision variables</h2>
+        <p class="prose">The variables were chosen because each corresponds to a real design choice in AI lending that the literature and Philippine regulation treat as ethically significant. Each has three meaningful options; none is simply right or wrong.</p>
+        <div id="variablesTable"></div>
+      </section>
+
+      <section class="section" id="indicators" aria-labelledby="h-indicators">
+        <h2 id="h-indicators">3. Consequence indicators</h2>
+        <p class="prose">All eight indicators use a 0–100 scale where <strong>higher is always the more favorable modeled outcome</strong>. Each measures a distinct consequence. There is deliberately <strong>no overall ethics score</strong>: adding indicators together would hide the conflicts between values that this project is meant to reveal.</p>
+        <div id="indicatorsTable"></div>
+        <h3 style="margin-top:1.2rem">Interpretation bands</h3>
+        <div id="bandsTable"></div>
+        <p class="small muted">These ranges are hypothetical teaching conventions, not established industry benchmarks. A high score is not proof that a policy is ethical or legally compliant.</p>
+      </section>
+
+      <section class="section" id="scoring" aria-labelledby="h-scoring">
+        <h2 id="h-scoring">4. Scoring methodology</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Formula</h3>
+            <p class="mono" style="font-size:1rem">Raw<sub>i</sub> = 50 + Σ (direct effects on i) × s<sub>d</sub> + Σ (interaction effects on i) × s<sub>x</sub></p>
+            <p class="mono" style="font-size:1rem">Final<sub>i</sub> = max(0, min(100, Raw<sub>i</sub>))</p>
+            <p class="small">s<sub>d</sub>, s<sub>x</sub> = sensitivity multipliers (default 1.0; 0.8 or 1.2 when testing). Bounds are applied <strong>only after</strong> all contributions are summed. Each rule and each interaction branch is applied at most once; branches of the same interaction are mutually exclusive.</p>
+          </div>
+          <div class="card">
+            <h3>Why a baseline of 50?</h3>
+            <p>The baseline is a <strong>modeling reference point</strong>, not an empirical measurement. It represents “no modeled advantage or disadvantage” — the midpoint where a policy has neither strengthened nor weakened a value. Starting every indicator at the same point makes rule effects directly comparable and keeps all eight scales symmetric. It does not claim that any real institution scores 50.</p>
+            <p class="small muted">Option B in most variables is a moderate choice, but it is not a neutral zero: B options also carry documented effects.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="weights" aria-labelledby="h-weights">
+        <h2 id="h-weights">5. Weight-setting methodology</h2>
+        <div class="prose">
+          <p>Literature, law, and professional guidance can support the <strong>direction</strong> of a relationship (e.g., “extensive behavioral data reduces privacy”) without establishing its precise <strong>magnitude</strong>. The group therefore separates the two:</p>
+          <ol>
+            <li><strong>Direction</strong> — each rule must cite at least one source supporting that the effect is positive or negative.</li>
+            <li><strong>Magnitude</strong> — assigned on an ordinal scale by comparing effects on the same indicator: which decision is the dominant lever (±20), a primary driver (±15), a direct but context-dependent effect (±10), or a secondary/uncertain effect (±5).</li>
+            <li><strong>Justification</strong> — each rule records why its magnitude is larger or smaller than other effects on the same indicator.</li>
+            <li><strong>Uncertainty</strong> — each rule records its assumption and limitation, and every weight is marked <em>hypothetical — pending group approval</em> until the group reviews it.</li>
+            <li><strong>Calibration</strong> — weights were then tested across all 6,561 configurations for saturation, dominance, and reachability (log below). Calibration changed magnitudes only, never directions.</li>
+            <li><strong>Sensitivity</strong> — conclusions are checked at 80% and 120% of all weights.</li>
+          </ol>
+          <p><strong>These numbers are structured ethical modeling judgments, not measured changes in actual lending outcomes.</strong></p>
+        </div>
+        <div id="weightScale"></div>
+        <h3 style="margin-top:1.2rem">Calibration log</h3>
+        <div id="calibration"></div>
+      </section>
+
+      <section class="section" id="rule-matrix" aria-labelledby="h-matrix">
+        <h2 id="h-matrix">6. Complete direct rule matrix</h2>
+        <p class="prose">Each cell is the signed effect of selecting that option on that indicator (blank = 0). To reproduce any score: start at 50, add the eight cells in the selected rows for that indicator column, add active interaction effects (Section 8), then bound to 0–100.</p>
+        <div id="ruleMatrix"></div>
+      </section>
+
+      <section class="section" id="rules-detail" aria-labelledby="h-rules">
+        <h2 id="h-rules">7. Rule justifications</h2>
+        <p class="prose">For every non-zero rule: what it does, the evidence or ethical reasoning behind it, how its weight was set, affected stakeholders, frameworks and course concepts applied, rule-specific assumption and limitation, and evidence verification status. Source IDs link to full APA references.</p>
+        <div class="filter-row" role="group" aria-label="Filter rules">
+          <label class="field-label inline" for="fVar">Variable</label><select id="fVar" class="select select-sm"><option value="">All</option></select>
+          <label class="field-label inline" for="fInd">Indicator</label><select id="fInd" class="select select-sm"><option value="">All</option></select>
+          <label class="field-label inline" for="fText">Search</label><input id="fText" class="select select-sm" type="search" placeholder="e.g. proxy, NPC, S04">
+          <span id="fCount" class="small muted" aria-live="polite"></span>
+        </div>
+        <div id="rulesDetail"></div>
+      </section>
+
+      <section class="section" id="interactions" aria-labelledby="h-int">
+        <h2 id="h-int">8. Variable interactions</h2>
+        <p class="prose">An interaction is an effect that exists <em>only</em> when two decisions occur together, and is therefore different from the sum of their independent effects. Each of the six interactions uses a different pair of variables. Within an interaction, branches are mutually exclusive, so at most one branch (and never the same branch twice) can apply.</p>
+        <div id="interactionGrid"></div>
+        <div id="interactionsDetail"></div>
+      </section>
+
+      <section class="section" id="frameworks" aria-labelledby="h-fw">
+        <h2 id="h-fw">9. Ethical frameworks</h2>
+        <p class="prose">Each rule is tagged with the framework(s) that most directly justify it. The frameworks often disagree: a utilitarian may accept full automation for its efficiency, while rights-based and deontological views insist on explanation and contestability. No framework automatically resolves every trade-off; the simulator’s “Trade-offs” tab shows which framework concerns are active for any policy.</p>
+        <div id="frameworksTable"></div>
+      </section>
+
+      <section class="section" id="concepts" aria-labelledby="h-concepts">
+        <h2 id="h-concepts">10. IS 201 course concepts in the model</h2>
+        <div id="conceptsTable"></div>
+      </section>
+
+      <section class="section" id="examples" aria-labelledby="h-ex">
+        <h2 id="h-ex">11. Worked calculation examples</h2>
+        <p class="prose">Computed live by the rule engine and shown term by term so they can be checked by hand against the rule matrix.</p>
+        <div id="examples"></div>
+      </section>
+
+      <section class="section" id="limitations" aria-labelledby="h-lim">
+        <h2 id="h-lim">12. Model-wide assumptions and limitations</h2>
+        <div id="limitationsList" class="grid grid-2"></div>
+        <h3 style="margin-top:1.2rem">Conditional assumption warnings shown in the simulator</h3>
+        <div id="warningsTable"></div>
+      </section>
+
+      <section class="section" id="sensitivity" aria-labelledby="h-sens">
+        <h2 id="h-sens">13. Sensitivity analysis</h2>
+        <p class="prose">To check whether conclusions depend on the exact hypothetical magnitudes, every weight is scaled to 80% and 120%. The table shows, for each preset, how many of the eight indicators keep the same interpretation band at all three levels. The simulator’s Sensitivity tab performs the same test for any configuration, and for any saved Policy A vs. Policy B comparison.</p>
+        <div id="sensitivityTable"></div>
+      </section>
+
+      <section class="section" id="validation" aria-labelledby="h-val">
+        <h2 id="h-val">14. Model validation</h2>
+        <div class="grid grid-2">
+          <div class="card tint-green">
+            <h3>Technical verification (automated)</h3>
+            <p>Checks that the software implements the documented model correctly: bounds, determinism, duplicate prevention, reachability of every interaction, no NaN values, exact attribution in comparisons, no universally dominant option, limited saturation — across all 6,561 configurations.</p>
+            <p><button type="button" class="btn btn-primary btn-sm" id="runTests">Run all automated tests in this browser</button> <a href="tests/validation.html" class="btn btn-ghost btn-sm">Open test page</a></p>
+          </div>
+          <div class="card tint-gold">
+            <h3>Academic validation (human)</h3>
+            <p>Checks whether the <em>ethical assumptions</em> are reasonable: whether each source actually supports the rule direction, whether magnitudes are defensible, and whether perspectives are missing. Automated tests <strong>cannot</strong> do this. Status: <span class="tag pending">Pending group review</span> — see the verification table on the <a href="references.html#verification">References page</a>.</p>
+          </div>
+        </div>
+        <div id="diagnostics" style="margin-top:1rem"></div>
+        <div id="testResults" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-component="footer"></footer>
+  <script src="assets/js/model-data.js"></script>
+  <script src="assets/js/rule-engine.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/model-page.js"></script>
+</body>
+</html>

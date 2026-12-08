@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CreditLens · The Ethics of AI-Powered Credit Scoring</title>
+  <meta name="description" content="CreditLens: an IS 201 Technology and Society Ethics Simulator exploring how AI credit-scoring decisions affect equity, governance, and sustainability in the Philippines.">
+  <script>try{var t=localStorage.getItem('creditlens-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body class="page-home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" data-component="header">
+    <noscript><div class="wrap"><nav aria-label="Primary"><a href="index.html" style="color:#fff">Home</a> · <a href="simulator.html" style="color:#fff">Simulator</a> · <a href="model.html" style="color:#fff">How the Model Works</a> · <a href="references.html" style="color:#fff">References, AI Use &amp; Contributions</a></nav></div></noscript>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="wrap hero-grid">
+        <div>
+          <img class="hero-logo" src="assets/images/upou-logo.png" alt="University of the Philippines Open University" width="584" height="572">
+          <div class="eyebrow">University of the Philippines Open University · Master of Information Systems</div>
+          <h1 id="pageTitle">CreditLens: The Ethics of AI-Powered Credit Scoring</h1>
+          <p class="lede">Technology and Society Ethics Simulator — an interactive, rule-based model of how an institution’s decisions about AI loan evaluation shape <strong>equity</strong>, <strong>governance</strong>, and <strong>sustainability</strong>, especially for people with thin or no credit histories.</p>
+          <div class="hero-meta">
+            <span class="tag">IS 201 – Computer Ethics</span>
+            <span class="tag">Final Group Project</span>
+            <span class="tag">Scenario 09 · Credit Scoring</span>
+            <span class="tag">Group: <span data-bind="groupName">Isko-Iska.Technology</span></span>
+            <span class="tag">Submitted to: <span data-bind="submittedTo">Dr. Reinald Adrian Pugoy, Faculty of Information and Communication Studies</span></span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="simulator.html">Launch Simulator →</a>
+            <a class="btn btn-ghost" href="model.html" style="color:#fff;border-color:rgba(255,255,255,.4)">How the Model Works</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-labelledby="gqTitle">
+          <h2 id="gqTitle">Our guiding ethical question</h2>
+          <q>How can financial institutions use AI to expand access to credit without compromising fairness, privacy, accountability, financial stability, and environmental sustainability?</q>
+          <p class="small" style="color:#c9d3df;margin-top:1rem">Responding to the course question: <em>“How can technological decisions be modeled to demonstrate their consequences for equity, governance, and sustainability?”</em></p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="sim-banner" role="note"><div class="wrap"><strong>Educational simulation.</strong> Fictional institution, fictional personas, synthetic scenarios, hypothetical weights. Not a credit score, lending decision, prediction, legal advice, or compliance assessment. Not an official UPOU service. No personal or financial data is collected.</div></div>
+
+    <!-- GROUP + VIDEO -->
+    <section class="section" aria-labelledby="groupTitle">
+      <div class="wrap grid grid-2" style="align-items:start">
+        <div>
+          <div class="eyebrow">Presentation</div>
+          <h2 id="videoTitle">Video presentation and demo</h2>
+          <div class="video-frame" id="videoFrame">
+            <div class="video-placeholder">
+              <strong>Video placeholder</strong>
+              <span class="small">The group’s 10–12 minute YouTube presentation (public or unlisted) will be embedded here. Set <code>youtubeId</code> in <code>assets/js/main.js</code>.</span>
+            </div>
+          </div>
+          <p class="small muted" style="margin-top:.5rem">Order (per course checklist): scenario and why it matters → model walkthrough → demo of contrasting decisions → ethical insights and limitations. Every member speaks and appears on camera.</p>
+        </div>
+        <div>
+          <div class="eyebrow">Group</div>
+          <h2 id="groupTitle"><span data-bind="groupName">Isko-Iska.Technology</span></h2>
+          <p class="muted" style="margin-top:-.4rem">Submitted to: <strong data-bind="submittedTo">Dr. Reinald Adrian Pugoy, Faculty of Information and Communication Studies</strong></p>
+          <p class="muted">Members (full names of all participating members):</p>
+          <ol id="memberList" class="member-list"></ol>
+          <p class="small muted">Detailed individual contributions are listed on the <a href="references.html#contributions">References, AI Use, and Contributions</a> page.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENARIO OVERVIEW -->
+    <section class="section alt" aria-labelledby="scenarioTitle">
+      <div class="wrap">
+        <div class="eyebrow">Scenario overview</div>
+        <h2 id="scenarioTitle">AI credit scoring and the thin-file problem</h2>
+        <div class="grid grid-2">
+          <div class="prose">
+            <h3>What is AI credit scoring?</h3>
+            <p>Lenders estimate whether an applicant can and will repay a loan. Traditional scoring relies on credit bureau records and documented income. AI-assisted scoring uses statistical or machine-learning models that may draw on many more data sources — bank and e-wallet cash flow, bill payments, and sometimes phone, app, and behavioral data — to produce a risk assessment that informs or automates the lending decision.</p>
+            <h3>Who has a “thin” credit file?</h3>
+            <p>A <strong>thin-file</strong> applicant has little or no formal credit history: no prior loans, no credit card, no bureau record, and often no payslip. That does not mean they cannot repay. Informal workers, freelancers, microentrepreneurs, rural residents, young professionals, and first-time borrowers are frequently thin-file. Research describes many such applicants as “invisible primes” — low risk, but unrecognized by traditional models (Di Maggio et al., 2022), and finds that traditional scores are noisier for historically underserved groups mainly because of thin data (Blattner &amp; Nelson, 2021).</p>
+          </div>
+          <div class="prose">
+            <h3>The Philippine context</h3>
+            <p>The Bangko Sentral ng Pilipinas reported that formal account ownership rose to about <strong>56% of Filipino adults in 2021</strong>, up from 29% in 2019, driven largely by e-money accounts; farmers and agricultural workers remained the least served <span class="small muted">(2021 Financial Inclusion Survey as reported by PSA and press coverage; primary BSP report pending group verification)</span>. Having an e-wallet, however, is not the same as having a credit history.</p>
+            <p>Philippine policy treats inclusion as a public goal — through the <em>National Strategy for Financial Inclusion 2022–2028</em> and the <em>Credit Information System Act</em> (RA 9510) — while the <em>Data Privacy Act</em> (RA 10173), <em>NPC Circular 20-01</em> on loan-related data processing (issued after complaints about online lenders harvesting borrowers’ contact lists), and the <em>Financial Products and Services Consumer Protection Act</em> (RA 11765) set limits on how lenders may collect data and treat consumers.</p>
+          </div>
+        </div>
+        <div class="callout">
+          <p><strong>The fictional case.</strong> <em>Bayanihan Rural &amp; Digital Bank</em> — a fictional Philippine institution — plans to introduce AI-assisted credit evaluation. It wants to expand access for underserved applicants while managing credit risk, operating costs, regulatory obligations, privacy, cybersecurity, and the environmental footprint of its computing. Its governance committee must make eight interlocking decisions. Alternative data could help address financial exclusion — but could also introduce surveillance, discriminatory proxies, privacy violations, inaccurate assessments, and additional computing demand.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETHICAL PROBLEM -->
+    <section class="section" aria-labelledby="problemTitle">
+      <div class="wrap">
+        <div class="eyebrow">Societal significance</div>
+        <h2 id="problemTitle">The ethical problem</h2>
+        <div class="grid grid-3">
+          <div class="card tint-maroon"><h3>Exclusion vs. inclusion</h3><p>Relying only on traditional records can systematically exclude capable borrowers, pushing them toward informal lenders. Expanding access without affordability checks can cause over-indebtedness.</p></div>
+          <div class="card tint-navy"><h3>Inclusion vs. privacy</h3><p>The data that makes thin-file applicants “scorable” can be intrusive. Behavioral and device signals may act as proxies for income class, location, gender, or age.</p></div>
+          <div class="card tint-green"><h3>Accountability vs. efficiency</h3><p>Explanations, human review, appeals, and audits protect applicants but cost time and money. Full automation is fast but hard to contest.</p></div>
+          <div class="card tint-gold"><h3>Fairness vs. sustainability</h3><p>Continuous fairness monitoring and frequent retraining consume computing resources. Efficient design reduces — but never eliminates — environmental impact.</p></div>
+          <div class="card tint-maroon"><h3>Security vs. openness</h3><p>Large datasets raise breach impact; detailed public explanations can leak model information or enable gaming.</p></div>
+          <div class="card tint-navy"><h3>No single right answer</h3><p>The simulator does not compute an overall “ethics score”. It shows the trade-offs so users can reason about which values to prioritize, and why.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAKEHOLDERS -->
+    <section class="section alt" aria-labelledby="stakeTitle">
+      <div class="wrap">
+        <div class="eyebrow">Affected stakeholders</div>
+        <h2 id="stakeTitle">Stakeholder analysis</h2>
+        <p class="lede">Nine stakeholder groups are represented in the model. Every rule names the stakeholders it affects, so the simulator can show who gains and who loses under each policy.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Stakeholder analysis table">
+          <table>
+            <thead><tr><th scope="col">Stakeholder</th><th scope="col">Primary interest</th><th scope="col">Rights / obligations at stake</th><th scope="col" class="num">Rules naming them</th></tr></thead>
+            <tbody id="stakeTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- OBJECTIVES + HOW IT WORKS -->
+    <section class="section" aria-labelledby="objTitle">
+      <div class="wrap grid grid-2" style="align-items:start">
+        <div>
+          <div class="eyebrow">Project objectives</div>
+          <h2 id="objTitle">What CreditLens sets out to do</h2>
+          <ol class="prose">
+            <li>Model how eight institutional decisions about AI credit scoring combine to affect eight distinct consequences.</li>
+            <li>Make the required IS 201 dimensions — equity and social justice, technology governance and responsible innovation, and computing and sustainability — part of the model’s rules, not just its commentary.</li>
+            <li>Apply privacy and digital rights, cybersecurity, AI accountability, responsible software development, and ethical frameworks directly in rule justifications.</li>
+            <li>Show who gains and who loses, including thin-file borrowers, institutions, regulators, and the environment.</li>
+            <li>Make every rule, weight, and calculation transparent and reproducible by hand.</li>
+            <li>Distinguish clearly between legal requirements, professional guidelines, empirical evidence, and the group’s hypothetical modeling assumptions.</li>
+          </ol>
+        </div>
+        <div>
+          <div class="eyebrow">How the simulator works</div>
+          <h2>From decisions to consequences</h2>
+          <ol class="prose">
+            <li><strong>Choose eight decisions</strong> (data, algorithm, threshold, auditing, oversight, transparency, privacy/security, computing) — each with three options. That gives 6,561 possible policies.</li>
+            <li><strong>Rules apply.</strong> Each selected option triggers documented IF–THEN–BECAUSE rules that add or subtract points from indicators.</li>
+            <li><strong>Interactions apply.</strong> Six interactions add effects only when specific combinations occur (e.g., inclusive threshold <em>with</em> human review).</li>
+            <li><strong>Scores update.</strong> Indicator = 50 + direct effects + interaction effects, bounded to 0–100.</li>
+            <li><strong>Explanations update.</strong> Stakeholder impacts, trade-offs, and borrower perspectives are generated from the active rules — never by generative AI.</li>
+          </ol>
+          <p><a class="btn btn-primary" href="simulator.html">Launch Simulator →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" aria-labelledby="dimTitle">
+      <div class="wrap">
+        <div class="eyebrow">Course dimensions in the model</div>
+        <h2 id="dimTitle">Equity, governance, and sustainability — built into the rules</h2>
+        <div class="grid grid-3" id="dimensionCards"></div>
+      </div>
+    </section>
+
+    <!-- DISCLAIMERS -->
+    <section class="section" aria-labelledby="discTitle">
+      <div class="wrap">
+        <h2 id="discTitle">Academic and simulation disclaimers</h2>
+        <div class="grid grid-2">
+          <div class="callout"><p><strong>Simulation, not prediction.</strong> All indicator scores come from a transparent rule-based model with hypothetical weights set by the group. They illustrate ethical trade-offs; they do not predict real lending outcomes, default rates, or regulatory decisions. The interpretation bands (e.g., 60–79 “favorable with limitations”) are teaching conventions, not industry benchmarks.</p></div>
+          <div class="callout warn"><p><strong>Not legal advice or compliance assessment.</strong> Philippine laws and regulations are cited to justify the direction of rules. A favorable modeled score never means a policy is lawful or ethical, and never excuses a violation of the Data Privacy Act or any other law. Foreign sources (e.g., the EU AI Act, NIST frameworks) are not presented as Philippine obligations.</p></div>
+          <div class="callout"><p><strong>Fictional data only.</strong> The institution and personas (Maria, Carlo, Ana, Ben) are fictional. The website does not collect, store, or transmit personal or financial information. Optional preferences and saved hypothetical policies stay in your browser’s local storage.</p></div>
+          <div class="callout"><p><strong>AI assistance declared.</strong> Generative AI assisted with planning, programming, and documentation. It does not calculate or judge anything inside the simulator. The group is responsible for verifying sources, ethical arguments, weights, and outputs. See the <a href="references.html#ai-use">AI use declaration</a>.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-component="footer"></footer>
+  <script src="assets/js/model-data.js"></script>
+  <script src="assets/js/rule-engine.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulator · CreditLens</title>
+  <meta name="description" content="CreditLens ethical policy simulator: change eight AI credit-scoring decisions and see rule-based consequences for equity, governance, and sustainability.">
+  <script>try{var t=localStorage.getItem('creditlens-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/simulator.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body class="page-simulator">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header" data-component="header"></header>
+  <div class="sim-banner" role="note"><div class="wrap"><strong>Educational simulation.</strong> Scores are hypothetical modeled outcomes from documented rules — not credit scores, lending decisions, predictions, or legal compliance assessments.</div></div>
+  <noscript><div class="noscript">The simulator requires JavaScript. The complete rule matrix is also documented on the <a href="model.html" style="color:#fff">How the Model Works</a> page.</div></noscript>
+
+  <main id="main">
+    <section class="sim-head">
+      <div class="wrap">
+        <div class="sim-head-grid">
+          <div>
+            <div class="eyebrow">Page 2 · Simulator</div>
+            <h1>Ethical Decision Dashboard</h1>
+            <p class="lede">You are the governance committee of <strong>Bayanihan Rural &amp; Digital Bank</strong> (fictional). Choose how its AI credit evaluation will work, and see how each combination of decisions shifts eight consequence indicators.</p>
+          </div>
+          <div class="sim-head-tools">
+            <label for="presetSelect" class="field-label">Scenario preset</label>
+            <select id="presetSelect" class="select"></select>
+            <p id="presetIntent" class="small muted" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="toolbar" role="toolbar" aria-label="Simulation actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnReset" title="Reset all eight decisions to option B">↺ Reset</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnSaveA">Save as Policy A</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnSaveB">Save as Policy B</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportJson">Export JSON</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnExportCsv">Export CSV</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCopyLink">Copy link</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnPrint">Print report</button>
+          <div class="toolbar-sep" aria-hidden="true"></div>
+          <label for="sensSelect" class="field-label inline">Weight sensitivity<span class="visually-hidden"> (model assumption, separate from policy decisions)</span></label>
+          <select id="sensSelect" class="select select-sm" aria-describedby="sensHelp">
+            <option value="0.8">80% of weights</option>
+            <option value="1" selected>100% (reference)</option>
+            <option value="1.2">120% of weights</option>
+          </select>
+          <span id="sensHelp" class="small muted sens-help">Tests the model’s assumptions — not a policy decision.</span>
+        </div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <div class="wrap sim-layout">
+      <!-- LEFT: decision controls -->
+      <aside class="controls" aria-labelledby="controlsTitle">
+        <div class="controls-head">
+          <h2 id="controlsTitle">Decisions</h2>
+          <button type="button" class="btn btn-ghost btn-sm controls-toggle" id="controlsToggle" aria-expanded="true" aria-controls="controlsBody">Hide</button>
+        </div>
+        <div id="controlsBody" class="controls-body">
+          <p class="small muted">Eight decisions × three options = 6,561 possible policies. Every option has trade-offs.</p>
+          <form id="decisionForm" novalidate></form>
+        </div>
+      </aside>
+
+      <!-- MAIN: dashboard -->
+      <div class="dashboard">
+        <section aria-labelledby="summaryTitle" class="summary-strip">
+          <h2 id="summaryTitle" class="visually-hidden">Simulation summary</h2>
+          <div class="summary-item"><span class="summary-label">Configuration</span><span class="summary-value mono" id="sumConfig"></span></div>
+          <div class="summary-item"><span class="summary-label">Active interactions</span><span class="summary-value" id="sumInteractions"></span></div>
+          <div class="summary-item"><span class="summary-label">Rules applied</span><span class="summary-value" id="sumRules"></span></div>
+          <div class="summary-item"><span class="summary-label">Assumption warnings</span><span class="summary-value" id="sumWarnings"></span></div>
+          <div class="summary-item"><span class="summary-label">Weight sensitivity</span><span class="summary-value" id="sumSens"></span></div>
+        </section>
+
+        <div id="warnings" class="warnings" aria-live="polite"></div>
+
+        <section aria-labelledby="indTitle">
+          <div class="section-title-row">
+            <h2 id="indTitle">Consequence indicators</h2>
+            <p class="small muted">0–100 · higher = more favorable modeled outcome · baseline 50 · no overall “ethics score”</p>
+          </div>
+          <div id="indicatorGrid" class="indicator-grid" aria-live="polite"></div>
+          <p class="small muted legend-line">Interpretation bands (hypothetical teaching conventions): <span class="band-chip band-strong">▲▲ 80–100 Strong</span> <span class="band-chip band-favorable">▲ 60–79 Favorable with limitations</span> <span class="band-chip band-moderate">◆ 40–59 Moderate concern</span> <span class="band-chip band-significant">▼ 0–39 Significant concern</span></p>
+        </section>
+
+        <section class="charts-row" aria-labelledby="chartsTitle">
+          <h2 id="chartsTitle" class="visually-hidden">Charts</h2>
+          <figure class="card chart-card">
+            <figcaption><strong>Indicator profile</strong> <span class="small muted">— current policy vs. 50 baseline<span id="radarCompareNote"></span></span></figcaption>
+            <div id="radarChart" class="chart"></div>
+          </figure>
+          <figure class="card chart-card">
+            <figcaption><strong>Change from baseline</strong> <span class="small muted">— direct rules vs. interactions</span></figcaption>
+            <div id="barChart" class="chart"></div>
+          </figure>
+        </section>
+
+        <!-- LOWER PANEL: tabs -->
+        <section class="analysis" aria-labelledby="analysisTitle">
+          <h2 id="analysisTitle" class="visually-hidden">Analysis</h2>
+          <div class="tabs" role="tablist" aria-label="Analysis views">
+            <button role="tab" id="tab-why" aria-controls="panel-why" aria-selected="true">Why scores changed</button>
+            <button role="tab" id="tab-stake" aria-controls="panel-stake" aria-selected="false" tabindex="-1">Stakeholders</button>
+            <button role="tab" id="tab-trade" aria-controls="panel-trade" aria-selected="false" tabindex="-1">Trade-offs</button>
+            <button role="tab" id="tab-persona" aria-controls="panel-persona" aria-selected="false" tabindex="-1">Borrower perspectives</button>
+            <button role="tab" id="tab-calc" aria-controls="panel-calc" aria-selected="false" tabindex="-1">Calculation</button>
+            <button role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1">Compare policies</button>
+            <button role="tab" id="tab-sens" aria-controls="panel-sens" aria-selected="false" tabindex="-1">Sensitivity</button>
+          </div>
+
+          <div role="tabpanel" id="panel-why" aria-labelledby="tab-why" class="tabpanel" tabindex="0">
+            <h3 class="print-only">Why the scores changed</h3>
+            <div id="whyPanel"></div>
+          </div>
+          <div role="tabpanel" id="panel-stake" aria-labelledby="tab-stake" class="tabpanel" tabindex="0" hidden>
+            <h3 class="print-only">Stakeholder impacts</h3>
+            <p class="small muted">Generated deterministically from the rules and interactions currently active. “Benefits” and “burdens” list the rule rationales that name each stakeholder.</p>
+            <div id="stakePanel" class="stake-grid"></div>
+          </div>
+          <div role="tabpanel" id="panel-trade" aria-labelledby="tab-trade" class="tabpanel" tabindex="0" hidden>
+            <h3 class="print-only">Ethical trade-offs</h3>
+            <div id="tradePanel"></div>
+          </div>
+          <div role="tabpanel" id="panel-persona" aria-labelledby="tab-persona" class="tabpanel" tabindex="0" hidden>
+            <h3 class="print-only">Borrower perspectives</h3>
+            <div class="callout"><p><strong>Fictional, illustrative personas.</strong> These perspectives describe how the institution’s <em>policy</em> may affect different kinds of applicants. They are not credit scores, approval probabilities, or lending decisions. No sensitive characteristic (race, religion, gender, disability) is an input; see the note on proxies below.</p></div>
+            <div id="personaPanel" class="persona-grid"></div>
+            <div class="callout warn"><p><strong>Proxy discrimination.</strong> Apparently neutral variables can stand in for protected characteristics: device type and app usage may track income class; location and connectivity may track ethnicity or rural residence; shopping categories may track gender; contact networks may reproduce community-level disadvantage. This is why rules R-V1C-FAIR and INT-01b lower Algorithmic Fairness even though no sensitive attribute is used.</p></div>
+          </div>
+          <div role="tabpanel" id="panel-calc" aria-labelledby="tab-calc" class="tabpanel" tabindex="0" hidden>
+            <h3 class="print-only">Calculation breakdown</h3>
+            <p class="small muted">Indicator = Baseline 50 + Σ direct rule effects + Σ interaction effects, then bounded to 0–100. Every number below can be checked against the <a href="model.html#rule-matrix">rule matrix</a>.</p>
+            <div id="calcPanel"></div>
+          </div>
+          <div role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" class="tabpanel" tabindex="0" hidden>
+            <h3 class="print-only">Policy comparison</h3>
+            <div id="comparePanel"></div>
+          </div>
+          <div role="tabpanel" id="panel-sens" aria-labelledby="tab-sens" class="tabpanel" tabindex="0" hidden>
+            <h3 class="print-only">Sensitivity analysis</h3>
+            <div id="sensPanel"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-component="footer"></footer>
+
+  <script src="assets/js/model-data.js"></script>
+  <script src="assets/js/rule-engine.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/comparison.js"></script>
+  <script src="assets/js/simulator.js"></script>
+</body>
+</html>

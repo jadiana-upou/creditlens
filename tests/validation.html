@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Validation Tests · CreditLens</title>
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <style>
+    body { padding: 1.5rem 0; }
+    .pass { color: var(--pos); font-weight: 800; } .fail { color: var(--neg); font-weight: 800; }
+  </style>
+</head>
+<body>
+  <main class="wrap" id="main">
+    <p><a href="../model.html#validation">← Back to How the Model Works</a></p>
+    <h1>CreditLens automated model validation</h1>
+    <p class="lede">These tests run live in your browser against the same rule engine the simulator uses, including all 6,561 configurations. Results are computed now — they are not stored or pre-written.</p>
+    <p class="callout">Technical verification only: these tests confirm the software implements the documented model. They do not validate the ethical assumptions or weights, which require human academic review.</p>
+    <div id="out" aria-live="polite"><p>Running tests…</p></div>
+  </main>
+  <script src="../assets/js/model-data.js"></script>
+  <script src="../assets/js/rule-engine.js"></script>
+  <script>
+    setTimeout(function () {
+      var s = document.createElement('script');
+      s.src = 'rule-engine.test.js';
+      s.onload = function () {
+        var r = window.CREDITLENS_TEST_RESULTS, out = document.getElementById('out');
+        while (out.firstChild) out.removeChild(out.firstChild);
+        var p = document.createElement('p');
+        var b = document.createElement('strong'); b.className = r.failed ? 'fail' : 'pass';
+        b.textContent = r.passed + ' / ' + r.total + ' tests passed';
+        p.appendChild(b); p.appendChild(document.createTextNode(' · ' + new Date(r.ranAt).toLocaleString() + ' · ' + navigator.userAgent));
+        out.appendChild(p);
+        var wrap = document.createElement('div'); wrap.className = 'table-wrap';
+        var t = document.createElement('table');
+        t.innerHTML = '<thead><tr><th scope="col">Group</th><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead>';
+        var tb = document.createElement('tbody');
+        r.results.forEach(function (x) {
+          var tr = document.createElement('tr');
+          [x.group, x.name, x.pass ? 'PASS' : 'FAIL', x.detail].forEach(function (v, i) {
+            var td = document.createElement('td'); td.textContent = v; if (i === 2) td.className = x.pass ? 'pass' : 'fail'; tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        });
+        t.appendChild(tb); wrap.appendChild(t); out.appendChild(wrap);
+        document.title = (r.failed ? '✗ ' : '✓ ') + r.passed + '/' + r.total + ' · CreditLens tests';
+      };
+      document.body.appendChild(s);
+    }, 50);
+  </script>
+</body>
+</html>

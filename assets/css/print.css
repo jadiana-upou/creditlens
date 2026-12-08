@@ -1,0 +1,29 @@
+/* CreditLens — print.css : printable simulation report */
+@page { margin: 14mm; }
+:root, :root[data-theme="dark"], :root:not([data-theme="light"]) { --bg: #fff; --surface: #fff; --surface-2: #f3f4f6; --text: #000; --text-muted: #333; --heading: #000; --border: #bbb; --border-strong: #888; --link: #7B1113; --pos: #0f6b3c; --neg: #a3191c; --band-strong: #0f6b3c; --band-favorable: #2f7f8a; --band-moderate: #a86d00; --band-significant: #a3191c; color-scheme: light; }
+.sim-head { background: #fff !important; }
+body { background: #fff !important; color: #000; font-size: 10.5pt; }
+.site-header, .site-footer .grid, .skip-link, .toolbar, .controls-toggle, .tabs, .nav, #presetSelect, .sim-head-tools label, .btn, .toast, .filter-row, .video-frame, .no-print { display: none !important; }
+.sim-banner { border: 1px solid #000; background: #fff !important; color: #000 !important; }
+.sim-layout { display: block !important; }
+.controls { position: static !important; max-height: none !important; overflow: visible !important; box-shadow: none; border: 1px solid #999; break-inside: avoid; }
+.controls .opt { display: none; }
+.controls .opt:has(input:checked) { display: block; }
+.controls .evidence-note { display: none; }
+.tabpanel[hidden] { display: block !important; }
+.tabpanel { break-inside: auto; border-top: 1px solid #999; }
+.print-only { display: block !important; }
+.card, .ind-card, .stake-card, .persona-card, .trade-card, .why-item, .policy-box { box-shadow: none !important; break-inside: avoid; }
+.indicator-grid { grid-template-columns: repeat(4, 1fr) !important; }
+.charts-row { grid-template-columns: 1fr 1fr !important; break-inside: avoid; }
+.table-wrap { overflow: visible; border: 0; }
+thead th { position: static; }
+a { color: #000; text-decoration: underline; }
+.print-header { display: block !important; margin-bottom: 8pt; }
+details { border: 0; }
+details > summary { display: none; }
+details > .details-body { display: block !important; padding: 0; }
+.opt label { background: #fff !important; box-shadow: none !important; }
+#decisionForm { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12pt; }
+.decision { break-inside: avoid; margin-bottom: 6pt; }
+.decision .q, .controls .small, .legal-note { display: none; }

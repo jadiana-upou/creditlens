@@ -1,0 +1,38 @@
+/* CreditLens — responsive.css : small-screen adjustments */
+
+@media (max-width: 1099px) {
+  .controls-toggle { display: inline-flex; }
+  .controls.collapsed .controls-body { display: none; }
+}
+
+@media (max-width: 900px) {
+  .nav-toggle { display: inline-flex; margin-left: auto; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--navy); flex-direction: column; align-items: stretch; padding: .5rem 16px 1rem; border-bottom: 4px solid var(--maroon); margin-left: 0; }
+  .nav.open { display: flex; }
+  .nav ul { flex-direction: column; }
+  .nav a { padding: .75rem .6rem; }
+  .nav #themeToggle { align-self: flex-start; margin-top: .4rem; }
+  .site-header .wrap { position: relative; }
+  .brand-text span { display: none; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  .section { padding: 2.2rem 0; }
+  .hero { padding: 2.4rem 0 2rem; }
+  .toolbar .btn { flex: 1 1 calc(50% - .4rem); }
+  .toolbar-sep { display: none; }
+  .toolbar .field-label.inline { flex-basis: 100%; margin-top: .3rem; }
+  .sens-help { flex-basis: 100%; }
+  .indicator-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .ind-card { padding: .7rem; }
+  .ind-card .ind-score { font-size: 1.7rem; }
+  .ind-card .ind-concept { display: none; }
+  .tabpanel { padding: .8rem; }
+  .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding: .45rem .5rem; }
+}
+
+@media (max-width: 380px) {
+  .indicator-grid { grid-template-columns: 1fr; }
+}
