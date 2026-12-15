@@ -3,7 +3,7 @@
 > Generated automatically by `node tests/generate-docs.js` from an actual run of `tests/rule-engine.test.js`.
 > Do not edit numbers by hand. Re-run the script after any change to `assets/js/model-data.js`.
 
-- **Run at:** 2026-11-25T09:30:08.909Z
+- **Run at:** 2026-12-15T00:09:17.094Z
 - **Node.js:** v26.13.1
 - **Model version:** 1.0.0
 - **Result:** 40 / 40 tests passed (0 failed)
