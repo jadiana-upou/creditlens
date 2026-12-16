@@ -24,7 +24,7 @@
     ],
     // YouTube video ID only (the part after "v=" or after "youtu.be/"), e.g. 'dQw4w9WgXcQ'.
     // Leave empty until the public/unlisted video is uploaded.
-    youtubeId: 'wcn3aNlKe0g',
+    youtubeId: '_oX2zkxx5EQ',
     repositoryUrl: 'https://github.com/jadiana-upou/creditlens',
     lastUpdated: '2026-11-25'
   };
