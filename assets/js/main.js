@@ -26,7 +26,7 @@
     // Leave empty until the public/unlisted video is uploaded.
     youtubeId: '_oX2zkxx5EQ',
     repositoryUrl: 'https://github.com/jadiana-upou/creditlens',
-    lastUpdated: '2026-11-25'
+    lastUpdated: '(2026-12-17)'
   };
 
   /* ------------------------------------------------------------------ */
